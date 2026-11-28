@@ -21,6 +21,7 @@ import {
   Flame,
   X,
   Zap,
+  SlidersHorizontal,
 } from "lucide-react";
 import { PRODUCTS, CATEGORIES, Product } from "@/data/products";
 import ProductCard from "@/components/ui/ProductCard";
@@ -357,30 +358,29 @@ export default function MeeshoHomeClient() {
 
       {/* 3. VALUE STORE CHIPS / BUDGET DEALS (Luxury Boutique Bar) */}
       <section className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-5">
-        <div className="bg-white/90 dark:bg-[#151c2c]/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-purple-100/80 dark:border-purple-900/40 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="bg-white dark:bg-[#11141c] p-3.5 sm:p-4 rounded-2xl border border-neutral-200/80 dark:border-neutral-800 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 shrink-0">
-            <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider bg-gradient-to-r from-[#681a72] to-rose-600 bg-clip-text text-transparent flex items-center gap-1.5">
-              <Flame className="w-4 h-4 fill-rose-600 text-rose-600 animate-pulse" />
-              VALUE BOUTIQUES:
+            <span className="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+              CURATED CAPSULES:
             </span>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none pb-1 sm:pb-0 -mx-1 px-1">
             {[
-              { id: "all", label: "All Items" },
-              { id: "under99", label: "Under ₹149 Store" },
-              { id: "under199", label: "Under ₹199 Store" },
-              { id: "under299", label: "Under ₹299 Store" },
-              { id: "under499", label: "Under ₹499 Store" },
-              { id: "deals", label: "⚡ Flat 70% Off" },
+              { id: "all", label: "All Creations" },
+              { id: "under199", label: "Under ₹199 Edit" },
+              { id: "under299", label: "Under ₹299 Edit" },
+              { id: "under499", label: "Under ₹499 Edit" },
+              { id: "deals", label: "Runway Specials" },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setBudgetTab(tab.id)}
-                className={`text-xs px-4 py-1.5 rounded-full font-bold whitespace-nowrap transition-all duration-200 active:scale-95 shrink-0 ${
+                className={`text-xs px-3.5 py-1.5 rounded-full font-medium whitespace-nowrap transition-all duration-200 cursor-pointer shrink-0 ${
                   budgetTab === tab.id
-                    ? "bg-gradient-to-r from-[#681a72] via-[#86198f] to-[#be185d] text-white shadow-md shadow-purple-900/25 -translate-y-0.5"
-                    : "bg-purple-50/50 dark:bg-gray-800/60 border border-purple-100/50 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:text-[#681a72] dark:hover:text-[#c084fc] hover:bg-white dark:hover:bg-gray-800 hover:-translate-y-0.5"
+                    ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 shadow-xs"
+                    : "bg-neutral-50 dark:bg-neutral-800/80 border border-neutral-200/80 dark:border-neutral-700/80 text-neutral-600 dark:text-neutral-300 hover:border-neutral-400"
                 }`}
               >
                 {tab.label}
@@ -392,17 +392,16 @@ export default function MeeshoHomeClient() {
 
       {/* 4. MAIN "PRODUCTS FOR YOU" DISCOVERY FEED */}
       <section id="products-section" className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
-        <div className="flex items-center justify-between mb-4 sm:mb-5">
+        <div className="flex items-center justify-between mb-4 sm:mb-6">
           <div>
-            <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] text-[#681a72] dark:text-[#c084fc] flex items-center gap-1.5 mb-0.5">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-              CURATED WHOLESALE FEED
+            <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 flex items-center gap-1.5 mb-1">
+              HAUTE SELECTION • DIRECT MILL CRAFTSMANSHIP
             </span>
-            <h2 className="text-lg sm:text-2xl font-black text-gray-900 dark:text-white tracking-tight">
-              Products For You
+            <h2 className="text-xl sm:text-2xl font-serif text-neutral-950 dark:text-white tracking-tight">
+              The Contemporary Collection
             </h2>
-            <p className="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              Showing {filteredProducts.length} verified pieces direct from certified textile hubs
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              Showing {filteredProducts.length} authenticated pieces curated from master weavers & certified ateliers
             </p>
           </div>
 
@@ -410,24 +409,24 @@ export default function MeeshoHomeClient() {
             {/* Mobile Filter Button */}
             <button
               onClick={() => setMobileFilterOpen(true)}
-              className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#151c2c] border border-purple-100 dark:border-purple-900/40 rounded-xl text-xs font-bold text-gray-800 dark:text-gray-200 shadow-xs cursor-pointer hover:border-[#681a72]/40"
+              className="lg:hidden flex items-center gap-1.5 px-3 py-1.5 bg-white dark:bg-[#11141c] border border-neutral-200/80 dark:border-neutral-800 rounded-full text-xs font-medium text-neutral-800 dark:text-neutral-200 shadow-2xs cursor-pointer"
             >
-              <Filter className="w-3.5 h-3.5 text-[#681a72] dark:text-[#c084fc]" />
+              <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Filters</span>
             </button>
 
             {/* Sort Dropdown */}
             <div className="flex items-center gap-1.5 text-xs">
-              <span className="text-gray-500 dark:text-gray-400 hidden sm:inline font-medium">Sort by:</span>
+              <span className="text-neutral-400 hidden sm:inline">Sort:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="bg-white/90 dark:bg-[#151c2c]/90 border border-purple-100 dark:border-purple-900/50 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-gray-800 dark:text-gray-200 focus:outline-none focus:ring-2 focus:ring-[#681a72]/30 cursor-pointer shadow-2xs"
+                className="bg-white dark:bg-[#11141c] border border-neutral-200 dark:border-neutral-700 rounded-full px-3 py-1.5 text-xs font-medium text-neutral-800 dark:text-neutral-200 focus:outline-none cursor-pointer shadow-2xs"
               >
-                <option value="relevance">Popular Trends</option>
+                <option value="relevance">Curated Collection</option>
                 <option value="price-asc">Price (Low to High)</option>
                 <option value="price-desc">Price (High to Low)</option>
-                <option value="rating">Top Rated Only</option>
+                <option value="rating">Top Rated</option>
               </select>
             </div>
           </div>
@@ -435,71 +434,76 @@ export default function MeeshoHomeClient() {
 
         {/* 2-Column Layout: Sidebar (Desktop) + Products Grid (Mobile 2 cols, Desktop 4 cols) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* DESKTOP FILTERS SIDEBAR */}
-          <aside className="hidden lg:block lg:col-span-3 bg-white/90 dark:bg-[#151c2c]/90 backdrop-blur-md border border-purple-100/70 dark:border-purple-900/30 rounded-2xl p-4.5 shadow-xs sticky top-24 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-purple-50 dark:border-purple-900/30">
-              <span className="font-extrabold text-sm text-gray-900 dark:text-white flex items-center gap-1.5 tracking-tight">
-                <Filter className="w-4 h-4 text-[#681a72] dark:text-[#c084fc]" />
+          {/* DESKTOP FILTERS SIDEBAR (Haute Editorial Boutique Aesthetic) */}
+          <aside className="hidden lg:block lg:col-span-3 bg-white dark:bg-[#11141c] border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-5 shadow-xs sticky top-24 space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-neutral-800">
+              <span className="font-semibold text-xs tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                 Filter Catalog
               </span>
               {hasActiveFilters && (
                 <button
                   onClick={resetFilters}
-                  className="text-xs text-[#681a72] dark:text-[#c084fc] hover:underline font-bold cursor-pointer"
+                  className="text-[11px] font-medium text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors cursor-pointer uppercase tracking-wider"
                 >
-                  Reset All
+                  Reset
                 </button>
               )}
             </div>
 
             {/* Filter 1: Category */}
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
                 Category
               </p>
-              <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 scrollbar-none">
-                <label className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-[#681a72]">
-                  <input
-                    type="radio"
-                    name="category"
-                    checked={selectedCategory === "all"}
-                    onChange={() => setSelectedCategory("all")}
-                    className="accent-[#681a72]"
-                  />
+              <div className="space-y-1 max-h-56 overflow-y-auto pr-1 scrollbar-none">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("all")}
+                  className={`w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+                    selectedCategory === "all"
+                      ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
+                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
+                  }`}
+                >
                   <span>All Categories</span>
-                </label>
-                {CATEGORIES.map((cat) => (
-                  <label
-                    key={cat.id}
-                    className="flex items-center gap-2 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-[#681a72]"
-                  >
-                    <input
-                      type="radio"
-                      name="category"
-                      checked={selectedCategory === cat.name}
-                      onChange={() => setSelectedCategory(cat.name)}
-                      className="accent-[#681a72]"
-                    />
-                    <span className="truncate">{cat.name}</span>
-                  </label>
-                ))}
+                  {selectedCategory === "all" && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
+                </button>
+                {CATEGORIES.map((cat) => {
+                  const isSelected = selectedCategory === cat.name;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setSelectedCategory(cat.name)}
+                      className={`w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
+                        isSelected
+                          ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
+                          : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
+                      }`}
+                    >
+                      <span className="truncate">{cat.name}</span>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Filter 2: Gender */}
-            <div className="pt-3 border-t border-purple-50 dark:border-purple-900/30">
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
-                Gender
+            {/* Filter 2: Gender Segmented Controls */}
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
+                Department
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-neutral-100 dark:bg-neutral-800/80">
                 {["all", "Women", "Men", "Kids"].map((g) => (
                   <button
                     key={g}
                     onClick={() => setSelectedGender(g)}
-                    className={`text-xs px-2.5 py-1 rounded-lg font-bold transition-all cursor-pointer ${
+                    className={`text-[11px] py-1.5 rounded-lg font-medium transition-all cursor-pointer text-center ${
                       selectedGender === g
-                        ? "bg-[#681a72] text-white shadow-xs"
-                        : "bg-purple-50/50 dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-purple-100/60"
+                        ? "bg-white dark:bg-[#11141c] text-neutral-950 dark:text-white shadow-2xs font-semibold"
+                        : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
                     }`}
                   >
                     {g === "all" ? "All" : g}
@@ -508,14 +512,14 @@ export default function MeeshoHomeClient() {
               </div>
             </div>
 
-            {/* Filter 3: Max Price Slider */}
-            <div className="pt-3 border-t border-purple-50 dark:border-purple-900/30">
-              <div className="flex items-center justify-between mb-1.5">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
-                  Price Under
+            {/* Filter 3: Price Limit Slider & Preset Pills */}
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+              <div className="flex items-center justify-between mb-2">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500">
+                  Maximum Price
                 </p>
-                <span className="text-xs font-black text-[#681a72] dark:text-[#c084fc]">
-                  ₹{selectedPriceMax}
+                <span className="text-xs font-semibold text-neutral-950 dark:text-white">
+                  Under ₹{selectedPriceMax}
                 </span>
               </div>
               <input
@@ -525,54 +529,68 @@ export default function MeeshoHomeClient() {
                 step="50"
                 value={selectedPriceMax}
                 onChange={(e) => setSelectedPriceMax(Number(e.target.value))}
-                className="w-full accent-[#681a72] cursor-pointer"
+                className="w-full accent-neutral-900 dark:accent-white cursor-pointer h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none"
               />
-              <div className="flex justify-between text-[10px] text-gray-400 mt-1">
-                <span>₹100</span>
-                <span>₹500</span>
-                <span>₹1000</span>
-              </div>
-            </div>
-
-            {/* Filter 4: Customer Rating */}
-            <div className="pt-3 border-t border-purple-50 dark:border-purple-900/30">
-              <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
-                Rating
-              </p>
-              <div className="space-y-1.5">
-                {[4, 3.5, 3].map((r) => (
+              <div className="flex items-center gap-1.5 mt-3">
+                {[299, 499, 799, 1000].map((tier) => (
                   <button
-                    key={r}
-                    onClick={() => setSelectedRating(selectedRating === r ? 0 : r)}
-                    className={`flex items-center gap-2 text-xs w-full text-left py-1 px-2 rounded-lg transition-colors cursor-pointer ${
-                      selectedRating === r
-                        ? "bg-purple-50 dark:bg-purple-950/40 text-[#681a72] dark:text-[#c084fc] font-bold"
-                        : "text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800"
+                    key={tier}
+                    type="button"
+                    onClick={() => setSelectedPriceMax(tier)}
+                    className={`flex-1 py-1 rounded-md text-[10.5px] font-medium border transition-colors cursor-pointer text-center ${
+                      selectedPriceMax === tier
+                        ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white font-semibold"
+                        : "border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
                     }`}
                   >
-                    <div className="rating-pill">
-                      <span>{r}</span>
-                      <Star className="w-2.5 h-2.5 fill-white" />
-                    </div>
-                    <span>& above</span>
+                    ₹{tier}
                   </button>
                 ))}
               </div>
             </div>
 
+            {/* Filter 4: Customer Rating */}
+            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
+                Rating
+              </p>
+              <div className="space-y-1">
+                {[4, 3.5, 3].map((r) => {
+                  const isSelected = selectedRating === r;
+                  return (
+                    <button
+                      key={r}
+                      onClick={() => setSelectedRating(isSelected ? 0 : r)}
+                      className={`flex items-center justify-between text-xs w-full py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
+                        isSelected
+                          ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
+                          : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
+                      }`}
+                    >
+                      <div className="flex items-center gap-1.5">
+                        <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                        <span>{r} Stars & Above</span>
+                      </div>
+                      {isSelected && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             {/* Filter 5: Fabric */}
             {fabrics.length > 0 && (
-              <div className="pt-3 border-t border-purple-50 dark:border-purple-900/30">
-                <p className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">
-                  Fabric
+              <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
+                  Artisanal Fabric
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   <button
                     onClick={() => setSelectedFabric("all")}
-                    className={`text-xs px-2.5 py-0.5 rounded-md font-medium cursor-pointer ${
+                    className={`text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
                       selectedFabric === "all"
-                        ? "bg-[#681a72] text-white font-bold"
-                        : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300"
+                        ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white font-medium"
+                        : "border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
                     }`}
                   >
                     All
@@ -581,10 +599,10 @@ export default function MeeshoHomeClient() {
                     <button
                       key={f}
                       onClick={() => setSelectedFabric(selectedFabric === f ? "all" : f)}
-                      className={`text-xs px-2.5 py-0.5 rounded-md font-medium cursor-pointer ${
+                      className={`text-[11px] px-2.5 py-1 rounded-full border transition-colors cursor-pointer ${
                         selectedFabric === f
-                          ? "bg-[#681a72] text-white font-bold"
-                          : "bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200"
+                          ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white font-medium"
+                          : "border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
                       }`}
                     >
                       {f}
@@ -779,34 +797,34 @@ export default function MeeshoHomeClient() {
         </div>
       </section>
 
-      {/* Mobile Filter Slide-Over Sheet */}
+      {/* Mobile Filter Slide-Over Sheet (Luxury Concierge Drawer) */}
       {mobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in"
             onClick={() => setMobileFilterOpen(false)}
           />
-          <div className="relative ml-auto w-4/5 max-w-xs bg-white dark:bg-[#1e293b] h-full shadow-2xl flex flex-col z-10 p-5 overflow-y-auto animate-in slide-in-from-right duration-200">
-            <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-800 mb-4">
-              <span className="font-bold text-sm text-gray-900 dark:text-white flex items-center gap-1.5">
-                <Filter className="w-4 h-4 text-[#681a72]" />
-                Filter Products
+          <div className="relative ml-auto w-4/5 max-w-xs bg-white dark:bg-[#11141c] h-full shadow-2xl flex flex-col z-10 p-5 overflow-y-auto animate-in slide-in-from-right duration-200 border-l border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
+              <span className="font-semibold text-xs tracking-[0.2em] uppercase text-neutral-900 dark:text-white flex items-center gap-1.5">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-600 dark:text-neutral-300" />
+                Filters
               </span>
               <button
                 onClick={() => setMobileFilterOpen(false)}
-                className="p-1 rounded-full text-gray-400 hover:text-black cursor-pointer"
+                className="p-1 rounded-full text-neutral-400 hover:text-neutral-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Mobile Categories */}
-            <div className="mb-4">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Category</p>
+            <div className="mb-5">
+              <p className="text-[10px] font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-2">Category</p>
               <select
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
-                className="w-full text-xs p-2.5 border border-gray-300 dark:border-gray-700 rounded-xl dark:bg-gray-800 text-gray-800 dark:text-gray-200 outline-none"
+                className="w-full text-xs p-2.5 border border-neutral-200 dark:border-neutral-700 rounded-xl bg-white dark:bg-[#161a24] text-neutral-800 dark:text-neutral-100 outline-none"
               >
                 <option value="all">All Categories</option>
                 {CATEGORIES.map((c) => (
@@ -818,12 +836,12 @@ export default function MeeshoHomeClient() {
             </div>
 
             {/* Mobile Price */}
-            <div className="mb-4">
-              <div className="flex justify-between items-center mb-1">
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider">
+            <div className="mb-5">
+              <div className="flex justify-between items-center mb-1.5">
+                <p className="text-[10px] font-semibold text-neutral-400 uppercase tracking-[0.2em]">
                   Price Limit
                 </p>
-                <span className="text-xs font-bold text-[#681a72]">₹{selectedPriceMax}</span>
+                <span className="text-xs font-semibold text-neutral-950 dark:text-white">Under ₹{selectedPriceMax}</span>
               </div>
               <input
                 type="range"
@@ -832,22 +850,22 @@ export default function MeeshoHomeClient() {
                 step="50"
                 value={selectedPriceMax}
                 onChange={(e) => setSelectedPriceMax(Number(e.target.value))}
-                className="w-full accent-[#681a72]"
+                className="w-full accent-neutral-900 dark:accent-white"
               />
             </div>
 
             {/* Mobile Rating */}
-            <div className="mb-4">
-              <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Minimum Rating</p>
+            <div className="mb-5">
+              <p className="text-[10px] font-semibold text-neutral-400 uppercase tracking-[0.2em] mb-2">Minimum Rating</p>
               <div className="flex gap-2">
                 {[0, 4, 3.5].map((r) => (
                   <button
                     key={r}
                     onClick={() => setSelectedRating(r)}
-                    className={`flex-1 py-1.5 text-xs rounded-lg font-bold border cursor-pointer ${
+                    className={`flex-1 py-1.5 text-xs rounded-lg font-medium border cursor-pointer ${
                       selectedRating === r
-                        ? "bg-[#681a72] text-white border-[#681a72]"
-                        : "border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300"
+                        ? "bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 border-neutral-950 dark:border-white font-semibold"
+                        : "border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300"
                     }`}
                   >
                     {r === 0 ? "All" : `${r}★+`}

@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Sparkles, Flame, Star, Tag, ChevronRight } from "lucide-react";
+import { ArrowRight, Sparkles, Star, Tag, ChevronRight, Gem, Award } from "lucide-react";
 import { CATEGORIES } from "@/data/products";
 
 interface MegaMenuProps {
@@ -12,7 +12,7 @@ interface MegaMenuProps {
   onClose: () => void;
 }
 
-// Detailed category menu structures tailored for Meesho/Velora taxonomy
+// Detailed category menu structures tailored for Velora Haute Luxury taxonomy
 const MEGA_CATEGORY_DATA: Record<
   string,
   {
@@ -22,6 +22,7 @@ const MEGA_CATEGORY_DATA: Record<
     col2Links: { label: string; subcategory: string }[];
     tagline: string;
     hubBadge: string;
+    curationTitle: string;
   }
 > = {
   "Women Ethnic": {
@@ -34,193 +35,202 @@ const MEGA_CATEGORY_DATA: Record<
       { label: "Kurta Sets with Dupatta", subcategory: "Kurta Sets" },
       { label: "Bridal & Party Lehengas", subcategory: "Lehengas" },
     ],
-    col2Title: "Weaves & Collections",
+    col2Title: "Artisanal Weaves & Cuts",
     col2Links: [
       { label: "Banarasi Jacquard Sarees", subcategory: "Silk Sarees" },
-      { label: "Jaipur Floral Print Sarees", subcategory: "Cotton Sarees" },
+      { label: "Jaipur Floral Handblock Sarees", subcategory: "Cotton Sarees" },
       { label: "Georgette Chikankari Kurtis", subcategory: "Kurtis" },
-      { label: "Pure Cotton Kurta Sets", subcategory: "Kurta Sets" },
-      { label: "Heavy Velvet Bridal Lehengas", subcategory: "Lehengas" },
-      { label: "Embroidered Party Lehengas", subcategory: "Lehengas" },
+      { label: "Pure Mulmul Kurta Sets", subcategory: "Kurta Sets" },
+      { label: "Heavy Velvet Heritage Lehengas", subcategory: "Lehengas" },
+      { label: "Embroidered Cocktail Lehengas", subcategory: "Lehengas" },
     ],
-    tagline: "Direct from Surat, Jaipur & Varanasi Mills",
-    hubBadge: "Surat Textile Hub",
+    tagline: "Direct from Varanasi, Jaipur & Surat Heritage Weavers",
+    hubBadge: "Artisanal Weaves",
+    curationTitle: "The Heritage Saree Edit",
   },
   "Women Western": {
-    col1Title: "Western Wear",
+    col1Title: "Contemporary Wardrobe",
     col1Links: [
-      { label: "Trendy Tops & Peplums", subcategory: "Tops" },
-      { label: "Flared & Maxi Dresses", subcategory: "Dresses" },
-      { label: "High-Waist Denim Jeans", subcategory: "Jeans" },
-      { label: "Loose Drop-Shoulder Tops", subcategory: "Tops" },
-      { label: "Ribbed Midi & Bodycon Dresses", subcategory: "Dresses" },
-      { label: "Floral Summer Dresses", subcategory: "Dresses" },
+      { label: "Tailored Tops & Blouses", subcategory: "Tops" },
+      { label: "Flared & Pleated Maxi Dresses", subcategory: "Dresses" },
+      { label: "High-Waist Sculpt Jeans", subcategory: "Jeans" },
+      { label: "Relaxed Drop-Shoulder Tops", subcategory: "Tops" },
+      { label: "Ribbed Knit & Bodycon Dresses", subcategory: "Dresses" },
+      { label: "Botanical Silk Dresses", subcategory: "Dresses" },
     ],
-    col2Title: "Popular Styles",
+    col2Title: "Curated Silhouettes",
     col2Links: [
-      { label: "Floral Georgette Tops", subcategory: "Tops" },
-      { label: "Cotton Casual Shirts & Tops", subcategory: "Tops" },
-      { label: "Tiered Midi Dresses", subcategory: "Dresses" },
-      { label: "Stretchable Straight Jeans", subcategory: "Jeans" },
-      { label: "Party Bodycon Western Dresses", subcategory: "Dresses" },
-      { label: "Casual Everyday Dresses", subcategory: "Dresses" },
+      { label: "Chiffon Georgette Blouses", subcategory: "Tops" },
+      { label: "Crisp Poplin Casual Shirts", subcategory: "Tops" },
+      { label: "Tiered A-Line Midi Dresses", subcategory: "Dresses" },
+      { label: "Straight Fit Denim Trousers", subcategory: "Jeans" },
+      { label: "Evening Cocktail Western Silhouettes", subcategory: "Dresses" },
+      { label: "Minimalist Everyday Dresses", subcategory: "Dresses" },
     ],
-    tagline: "High Street Fashion at Wholesale Prices",
-    hubBadge: "Mumbai Fast Fashion",
+    tagline: "Clean Lines, High Streets & Parisian Aesthetics",
+    hubBadge: "Parisian Chic",
+    curationTitle: "Modern Atelier Capsule",
   },
   "Men": {
-    col1Title: "Men's Clothing",
+    col1Title: "Men's Tailoring & Essentials",
     col1Links: [
-      { label: "Casual Checked Shirts", subcategory: "Shirts" },
-      { label: "240 GSM Oversized T-Shirts", subcategory: "T-shirts" },
-      { label: "Round Neck Graphic T-Shirts", subcategory: "T-shirts" },
-      { label: "Slim Fit Chino Trousers", subcategory: "Trousers" },
-      { label: "Stretch Formal Trousers", subcategory: "Trousers" },
-      { label: "Lucknowi Chikankari Kurtas", subcategory: "Ethnic Wear" },
+      { label: "Tailored Spread Collar Shirts", subcategory: "Shirts" },
+      { label: "240 GSM Heavyweight Tees", subcategory: "T-shirts" },
+      { label: "Minimalist Graphic Tees", subcategory: "T-shirts" },
+      { label: "Slim Fit Stretch Chinos", subcategory: "Trousers" },
+      { label: "Pleated Wool-Blend Trousers", subcategory: "Trousers" },
+      { label: "Chikankari Festive Kurtas", subcategory: "Ethnic Wear" },
     ],
-    col2Title: "Trending Fits",
+    col2Title: "Signature Textures",
     col2Links: [
-      { label: "Pure Cotton Spread Collar Shirts", subcategory: "Shirts" },
+      { label: "Pure Supima Cotton Shirts", subcategory: "Shirts" },
       { label: "Bio-Washed Combed Cotton Tees", subcategory: "T-shirts" },
-      { label: "Anime Streetwear Oversized Tees", subcategory: "T-shirts" },
-      { label: "Cotton Lycra Stretch Chinos", subcategory: "Trousers" },
-      { label: "Work & Formal Trousers", subcategory: "Trousers" },
-      { label: "Festive Kurta & Pajama Sets", subcategory: "Ethnic Wear" },
+      { label: "Artisanal Streetwear Silhouettes", subcategory: "T-shirts" },
+      { label: "Cotton Lycra Flexible Chinos", subcategory: "Trousers" },
+      { label: "Executive Work Trousers", subcategory: "Trousers" },
+      { label: "Festive Silk Kurta & Pajama Sets", subcategory: "Ethnic Wear" },
     ],
-    tagline: "Tirupur Combed Cotton & Ahmedabad Weaves",
-    hubBadge: "Tirupur Knit Hub",
+    tagline: "Tirupur Knit Mills & Ahmedabad Handloom Cotton",
+    hubBadge: "Sartorial Quality",
+    curationTitle: "The Gentleman's Wardrobe",
   },
   "Kids": {
-    col1Title: "Kids & Baby Wear",
+    col1Title: "Children's Couture & Essentials",
     col1Links: [
-      { label: "Girls Party Wear Frocks", subcategory: "Girls Wear" },
-      { label: "Boys T-Shirt & Shorts Combo", subcategory: "Boys Wear" },
-      { label: "Newborn Baby Romper Sleepsuits", subcategory: "Baby Wear" },
-      { label: "Interactive Audio Flash Toys", subcategory: "Toys" },
-      { label: "Kids Cartoon School Backpacks", subcategory: "School Supplies" },
-      { label: "Infant Pure Cotton Onesies", subcategory: "Baby Wear" },
+      { label: "Festive Party Frocks", subcategory: "Girls Wear" },
+      { label: "Combed Cotton Tees & Shorts", subcategory: "Boys Wear" },
+      { label: "Organic Cotton Baby Rompers", subcategory: "Baby Wear" },
+      { label: "Montessori Sensory Toys", subcategory: "Toys" },
+      { label: "Ergonomic School Satchels", subcategory: "School Supplies" },
+      { label: "Festive Dhoti & Kurta Sets", subcategory: "Boys Wear" },
     ],
-    col2Title: "Age Groups & Essentials",
+    col2Title: "Gentle Comfort Edits",
     col2Links: [
-      { label: "Floral Embroidered Girls Dresses", subcategory: "Girls Wear" },
-      { label: "Boys Cotton Casual Combos", subcategory: "Boys Wear" },
-      { label: "Baby Rompers Pack of 3", subcategory: "Baby Wear" },
-      { label: "Smart Early Learning Puzzles", subcategory: "Toys" },
-      { label: "Ergonomic School Bags", subcategory: "School Supplies" },
-      { label: "Kids Princess Party Dresses", subcategory: "Girls Wear" },
+      { label: "Tulle Princess Birthday Dresses", subcategory: "Girls Wear" },
+      { label: "Breathable Playtime Sets", subcategory: "Boys Wear" },
+      { label: "Pure Muslin Sleepsuits", subcategory: "Baby Wear" },
+      { label: "Safe Wooden & Audio Toys", subcategory: "Toys" },
+      { label: "Pastel Toddler Ensembles", subcategory: "Girls Wear" },
+      { label: "Hypoallergenic Essentials", subcategory: "Baby Wear" },
     ],
-    tagline: "Skin-Friendly Pure Cotton for Young Skin",
-    hubBadge: "Ludhiana Kids Apparel",
+    tagline: "Gentle Natural Fibers for Sensitive Young Skin",
+    hubBadge: "Pure & Organic",
+    curationTitle: "Little Connoisseur",
   },
   "Home & Kitchen": {
-    col1Title: "Home Furnishing & Kitchen",
+    col1Title: "Living & Sanctum",
     col1Links: [
-      { label: "Glace Cotton Double Bedsheets", subcategory: "Bedsheets" },
-      { label: "Jacquard Eyelet Door Curtains", subcategory: "Curtains" },
-      { label: "Granite Non-Stick Cookware Sets", subcategory: "Cookware" },
-      { label: "Push Choppers & Slicers", subcategory: "Kitchen Tools" },
-      { label: "Ultrasonic Aroma Diffusers", subcategory: "Home Decor" },
-      { label: "Bedsheet with Pillow Covers", subcategory: "Bedsheets" },
+      { label: "300 TC Pure Cotton Bedsheets", subcategory: "Bedsheets" },
+      { label: "Tri-Ply Stainless Steel Cookware", subcategory: "Cookware" },
+      { label: "Blackout Thermal Window Drapes", subcategory: "Curtains" },
+      { label: "Modular Spice & Storage Organizers", subcategory: "Kitchen Storage" },
+      { label: "Hand-Poured Soy Wax Candles", subcategory: "Home Decor" },
+      { label: "Luxury Cotton Towels & Bath Mats", subcategory: "Bedsheets" },
     ],
-    col2Title: "Living & Kitchen Essentials",
+    col2Title: "Interior Accents",
     col2Links: [
-      { label: "Double Bed Cotton Sheets", subcategory: "Bedsheets" },
-      { label: "Semi-Sheer 7-Feet Curtains", subcategory: "Curtains" },
-      { label: "Kadai, Fry Pan & Tawa Sets", subcategory: "Cookware" },
-      { label: "Stainless Steel Food Choppers", subcategory: "Kitchen Tools" },
-      { label: "LED Mood Lamps & Diffusers", subcategory: "Home Decor" },
-      { label: "3-Layer Non-Stick Cookware", subcategory: "Cookware" },
+      { label: "Jaipur Sanganeri Bedsheets", subcategory: "Bedsheets" },
+      { label: "Hard-Anodized Induction Cookware", subcategory: "Cookware" },
+      { label: "Jacquard Room Darkening Drapes", subcategory: "Curtains" },
+      { label: "BPA-Free Pantry Jars & Racks", subcategory: "Kitchen Storage" },
+      { label: "Nordic Minimalist Vases", subcategory: "Home Decor" },
+      { label: "Egyptian Cotton Bath Sheets", subcategory: "Bedsheets" },
     ],
-    tagline: "Panipat Textile Hub & Rajkot Utensil Mills",
-    hubBadge: "Panipat Handlooms",
+    tagline: "Panipat Weavers & Moradabad Brass Craftsmen",
+    hubBadge: "Artisan Living",
+    curationTitle: "The Modern Sanctuary",
   },
   "Beauty & Health": {
-    col1Title: "Beauty & Grooming",
+    col1Title: "Niche Scents & Skincare",
     col1Links: [
-      { label: "Liquid Matte Lipsticks Set", subcategory: "Makeup" },
-      { label: "Vitamin C Face Serums", subcategory: "Skincare" },
-      { label: "Organic Pure Aloe Vera Gel", subcategory: "Skincare" },
-      { label: "14-Piece Makeup Brush Kits", subcategory: "Makeup Tools" },
-      { label: "Neem & Tea Tree Face Wash", subcategory: "Skincare" },
-      { label: "Waterproof Nude Lip Shades", subcategory: "Makeup" },
+      { label: "Artisanal Eau de Parfum & Ouds", subcategory: "Fragrances" },
+      { label: "Hydrating Hyaluronic Serums", subcategory: "Skincare" },
+      { label: "Velvet Matte Moisture Lipsticks", subcategory: "Makeup" },
+      { label: "Cold-Pressed Hair Ritual Oils", subcategory: "Haircare" },
+      { label: "Botanical Body Elixirs", subcategory: "Personal Care" },
+      { label: "Exotic Amber & Rose Perfumes", subcategory: "Fragrances" },
     ],
-    col2Title: "Herbal & Salon Care",
+    col2Title: "Rituals & Formulas",
     col2Links: [
-      { label: "Anti-Acne Foaming Cleansers", subcategory: "Skincare" },
-      { label: "Synthetic Bristle Brushes", subcategory: "Makeup Tools" },
-      { label: "Glowing Skin Vitamin C Serums", subcategory: "Skincare" },
-      { label: "Multipurpose Pure Aloe Gel", subcategory: "Skincare" },
-      { label: "Long-Lasting Lip Colors", subcategory: "Makeup" },
-      { label: "Deep Pore Cleansing Wash", subcategory: "Skincare" },
+      { label: "Long-Lasting Luxury Attars & Perfumes", subcategory: "Fragrances" },
+      { label: "Vitamin C Radiance Serums", subcategory: "Skincare" },
+      { label: "Waterproof Smudge-Proof Kajal", subcategory: "Makeup" },
+      { label: "Ayurvedic Herbal Hair Oils", subcategory: "Haircare" },
+      { label: "Moisturizing Shea Body Washes", subcategory: "Personal Care" },
+      { label: "Pure Floral Waters & Mists", subcategory: "Skincare" },
     ],
-    tagline: "GMP Certified Herbal & Salon Grade Products",
-    hubBadge: "Haridwar Naturals",
+    tagline: "Inspired by High-End Grasse & Middle Eastern Haute Parfumerie",
+    hubBadge: "Haute Parfumerie",
+    curationTitle: "The Signature Scent Edit",
   },
   "Jewellery & Accessories": {
-    col1Title: "Jewellery & Daily Essentials",
+    col1Title: "Fine Adornments & Heirlooms",
     col1Links: [
-      { label: "Kundan Pearl Choker Sets", subcategory: "Jewellery Sets" },
-      { label: "Oxidised Silver Jhumki Earrings", subcategory: "Earrings" },
-      { label: "Genuine Leather RFID Wallets", subcategory: "Wallets" },
-      { label: "Retro Polarized UV400 Sunglasses", subcategory: "Sunglasses" },
-      { label: "18K Rose Gold Plated Bangles", subcategory: "Bracelets" },
-      { label: "Traditional Bridal Necklaces", subcategory: "Jewellery Sets" },
+      { label: "Heritage Kundan & Polki Sets", subcategory: "Necklaces" },
+      { label: "Handcrafted Temple Jhumkas", subcategory: "Earrings" },
+      { label: "24K Micro-Plated Gold Bangles", subcategory: "Bangles & Bracelets" },
+      { label: "UV400 Polarized Designer Sunglasses", subcategory: "Sunglasses" },
+      { label: "Full-Grain Italian Leather Belts", subcategory: "Accessories" },
+      { label: "Zircon Solitaire Cocktail Rings", subcategory: "Necklaces" },
     ],
-    col2Title: "Craftsmanship Styles",
+    col2Title: "Jeweller's Craft",
     col2Links: [
-      { label: "Silver Drop Jhumkas (Set of 3)", subcategory: "Earrings" },
-      { label: "Slim Bifold Leather Wallets", subcategory: "Wallets" },
-      { label: "Hexagonal Metal Sunglasses", subcategory: "Sunglasses" },
-      { label: "Austrian Zircon Charm Bracelets", subcategory: "Bracelets" },
-      { label: "Gold Plated Kundan Jewellery", subcategory: "Jewellery Sets" },
-      { label: "Rose Gold Crystal Bangles", subcategory: "Bracelets" },
+      { label: "Bridal Choker & Matha Patti Sets", subcategory: "Necklaces" },
+      { label: "Gold Plated Meenakari Chandbalis", subcategory: "Earrings" },
+      { label: "Adjustable Kada Bangles", subcategory: "Bangles & Bracelets" },
+      { label: "Aviator & Wayfarer Classic Shades", subcategory: "Sunglasses" },
+      { label: "Artisanal Reversible Leather Belts", subcategory: "Accessories" },
+      { label: "Kundan Pearl Statement Chokers", subcategory: "Necklaces" },
     ],
-    tagline: "Jaipur Kundan Artisans & Kanpur Leather",
-    hubBadge: "Jaipur Johari Bazaar",
+    tagline: "Jaipur Gemstone Cutters & Rajkot Goldsmith Guilds",
+    hubBadge: "Royal Heritage",
+    curationTitle: "Imperial Adornments",
   },
   "Bags & Footwear": {
-    col1Title: "Footwear & Travel Bags",
+    col1Title: "Leathercraft & Footwear",
     col1Links: [
-      { label: "Men's Breathable Running Shoes", subcategory: "Men Footwear" },
-      { label: "Handcrafted Kolhapuri Chappals", subcategory: "Ethnic Footwear" },
-      { label: "Party & Wedding Tassel Loafers", subcategory: "Men Footwear" },
-      { label: "Women's PU Leather Sling Handbags", subcategory: "Women Handbags" },
-      { label: "35L Anti-Theft Laptop Backpacks", subcategory: "Backpacks" },
-      { label: "Men's Ethnic Leather Chappals", subcategory: "Ethnic Footwear" },
+      { label: "Structured Vegan Leather Totes", subcategory: "Handbags" },
+      { label: "Cushioned Ortho-Sole Daily Flats", subcategory: "Flats & Sandals" },
+      { label: "Breathable Lightweight Trainers", subcategory: "Sneakers" },
+      { label: "Full-Grain Leather Oxford Shoes", subcategory: "Formal Shoes" },
+      { label: "Convertible Crossbody Pouches", subcategory: "Handbags" },
+      { label: "Handcrafted Kolhapuri Mules", subcategory: "Flats & Sandals" },
     ],
-    col2Title: "Materials & Designs",
+    col2Title: "Couture Silhouettes",
     col2Links: [
-      { label: "Faux Suede Wedding Loafers", subcategory: "Men Footwear" },
-      { label: "Lightweight Mesh Sneakers", subcategory: "Men Footwear" },
-      { label: "Water-Resistant Travel Backpacks", subcategory: "Backpacks" },
-      { label: "Stylish Crossbody Sling Bags", subcategory: "Women Handbags" },
-      { label: "Comfort Insole Slip-On Loafers", subcategory: "Men Footwear" },
-      { label: "Multi-Pocket Laptop Bags", subcategory: "Backpacks" },
+      { label: "Quilted Evening Clutch Bags", subcategory: "Handbags" },
+      { label: "Embroidered Velvet Mojaris", subcategory: "Flats & Sandals" },
+      { label: "Memory Foam Running Sneakers", subcategory: "Sneakers" },
+      { label: "Derby & Brogue Dress Shoes", subcategory: "Formal Shoes" },
+      { label: "Jacquard Travel Duffel Bags", subcategory: "Handbags" },
+      { label: "Block Heel Ankle Straps", subcategory: "Flats & Sandals" },
     ],
-    tagline: "Agra Footwear Cluster & Kolhapur Artisans",
-    hubBadge: "Agra Leather City",
+    tagline: "Agra Master Cobblers & Kolhapur Guild Artisans",
+    hubBadge: "Master Cobblers",
+    curationTitle: "The Artisanal Footwear Edit",
   },
   "Electronics": {
-    col1Title: "Gadgets & Audio",
+    col1Title: "Acoustics & Precision Devices",
     col1Links: [
-      { label: "Wireless TWS Bluetooth Earbuds", subcategory: "Audio & Headphones" },
-      { label: "Bluetooth Calling Smartwatches", subcategory: "Smartwatches" },
+      { label: "Spatial Audio ANC Earbuds", subcategory: "Audio & Headphones" },
+      { label: "Sapphire Glass Smartwatches", subcategory: "Smartwatches" },
       { label: "65W GaN Fast Wall Chargers", subcategory: "Mobile Accessories" },
-      { label: "10W Waterproof Bluetooth Speakers", subcategory: "Speakers" },
-      { label: "Touch Dimmable LED Desk Lamps", subcategory: "Gadgets" },
-      { label: "True Wireless Stereo (TWS) Audio", subcategory: "Audio & Headphones" },
+      { label: "Immersive 360° Bluetooth Speakers", subcategory: "Speakers" },
+      { label: "Minimalist Touch LED Desk Lamps", subcategory: "Gadgets" },
+      { label: "Hi-Res Studio Monitor Headphones", subcategory: "Audio & Headphones" },
     ],
-    col2Title: "Tech Features",
+    col2Title: "Precision Engineering",
     col2Links: [
-      { label: "HD Display Health Trackers", subcategory: "Smartwatches" },
-      { label: "Dual Port Type-C Fast Chargers", subcategory: "Mobile Accessories" },
-      { label: "Rugged Outdoor Bass Speakers", subcategory: "Speakers" },
-      { label: "Flexible Eye-Care LED Lamps", subcategory: "Gadgets" },
-      { label: "40Hr Battery Playtime Earbuds", subcategory: "Audio & Headphones" },
-      { label: "Ultra-Compact GaN Adapters", subcategory: "Mobile Accessories" },
+      { label: "AMOLED Display Health Monitors", subcategory: "Smartwatches" },
+      { label: "Dual Port Braided Type-C Hubs", subcategory: "Mobile Accessories" },
+      { label: "Waterproof Outdoor Soundbars", subcategory: "Speakers" },
+      { label: "Eye-Care Ambient Workspace Lamps", subcategory: "Gadgets" },
+      { label: "40Hr Battery Audiophile Pods", subcategory: "Audio & Headphones" },
+      { label: "Ultra-Slim GaN Power Adapters", subcategory: "Mobile Accessories" },
     ],
-    tagline: "BIS Certified Smart Gadgets with 6-Month Warranty",
-    hubBadge: "Noida Tech Cluster",
+    tagline: "Certified Pure Acoustics & Certified Circuit Architecture",
+    hubBadge: "Acoustic Engineering",
+    curationTitle: "The Precision Audio Edit",
   },
 };
 
@@ -232,25 +242,29 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
   const menuData = MEGA_CATEGORY_DATA[currentCategory.name] || {
     col1Title: `All ${currentCategory.name}`,
     col1Links: currentCategory.subcategories.slice(0, 6).map((s) => ({ label: s, subcategory: s })),
-    col2Title: "Popular Collections",
+    col2Title: "Popular Silhouettes",
     col2Links: currentCategory.subcategories.slice(3, 9).map((s) => ({ label: s, subcategory: s })),
-    tagline: "Wholesale Prices Direct from Verified Indian Mills",
-    hubBadge: "Direct Factory",
+    tagline: "Direct Mill Provenance & Handcrafted Luxury",
+    hubBadge: "Maison Selection",
+    curationTitle: `The ${currentCategory.name} Edit`,
   };
 
   return (
     <div
       onMouseEnter={() => {}}
       onMouseLeave={onClose}
-      className="absolute top-full left-0 right-0 bg-white/95 dark:bg-[#151c2c]/95 backdrop-blur-xl border-t border-b border-purple-100 dark:border-purple-950/60 shadow-[0_25px_60px_-15px_rgba(104,26,114,0.18)] z-50 animate-in fade-in slide-in-from-top-1 duration-200"
+      className="absolute top-full left-0 right-0 bg-white/98 dark:bg-[#0c0f17]/98 backdrop-blur-2xl border-t border-b border-neutral-200/80 dark:border-neutral-800 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.12)] z-50 animate-in fade-in slide-in-from-top-1 duration-200"
     >
-      <div className="max-w-7xl mx-auto px-6 py-6">
-        <div className="grid grid-cols-12 gap-6 items-start">
+      {/* Subtle Luxury Gold/Plum Top Hairline Accent */}
+      <div className="h-[1.5px] bg-gradient-to-r from-transparent via-[#681a72]/30 dark:via-amber-400/30 to-transparent" />
+
+      <div className="max-w-7xl mx-auto px-6 py-7">
+        <div className="grid grid-cols-12 gap-8 items-start">
           {/* Main 3 Column Links Layout */}
-          <div className="col-span-8 grid grid-cols-3 gap-6 border-r border-gray-100 dark:border-gray-800 pr-6">
-            {/* Column 1: Primary Clothing / Styles with Direct Filter Links */}
+          <div className="col-span-8 grid grid-cols-3 gap-8 border-r border-neutral-100 dark:border-neutral-800/80 pr-8">
+            {/* Column 1: Primary Silhouettes / Collections */}
             <div>
-              <h4 className="text-xs font-bold text-[#681a72] dark:text-[#c084fc] mb-3 pb-1 border-b border-purple-100 dark:border-purple-900/40 uppercase tracking-wider flex items-center justify-between">
+              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800 flex items-center justify-between">
                 <span>{menuData.col1Title}</span>
               </h4>
               <ul className="space-y-2">
@@ -259,9 +273,9 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                     <Link
                       href={`/shop?category=${encodeURIComponent(currentCategory.name)}&subcategory=${encodeURIComponent(item.subcategory)}`}
                       onClick={onClose}
-                      className="text-xs text-gray-700 dark:text-gray-300 hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group"
+                      className="text-[13px] text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group/link"
                     >
-                      <ChevronRight className="w-3 h-3 text-gray-300 dark:text-gray-600 group-hover:text-[#681a72] dark:group-hover:text-[#c084fc] transition-colors" />
+                      <ChevronRight className="w-3 h-3 text-neutral-300 dark:text-neutral-600 group-hover/link:text-[#681a72] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
                       <span>{item.label}</span>
                     </Link>
                   </li>
@@ -269,9 +283,9 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
               </ul>
             </div>
 
-            {/* Column 2: Fabrics, Cuts & Trending Collections */}
+            {/* Column 2: Fabrics, Weaves & Signatures */}
             <div>
-              <h4 className="text-xs font-bold text-[#681a72] dark:text-[#c084fc] mb-3 pb-1 border-b border-purple-100 dark:border-purple-900/40 uppercase tracking-wider flex items-center justify-between">
+              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800 flex items-center justify-between">
                 <span>{menuData.col2Title}</span>
               </h4>
               <ul className="space-y-2">
@@ -280,9 +294,9 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                     <Link
                       href={`/shop?category=${encodeURIComponent(currentCategory.name)}&subcategory=${encodeURIComponent(item.subcategory)}`}
                       onClick={onClose}
-                      className="text-xs text-gray-700 dark:text-gray-300 hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group"
+                      className="text-[13px] text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group/link"
                     >
-                      <ChevronRight className="w-3 h-3 text-gray-300 dark:text-gray-600 group-hover:text-[#681a72] dark:group-hover:text-[#c084fc] transition-colors" />
+                      <ChevronRight className="w-3 h-3 text-neutral-300 dark:text-neutral-600 group-hover/link:text-[#681a72] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
                       <span>{item.label}</span>
                     </Link>
                   </li>
@@ -290,100 +304,105 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
               </ul>
             </div>
 
-            {/* Column 3: Wholesale Budget Stores */}
+            {/* Column 3: Curated Edits & Signatures (Luxury terminology preserving exact filter routes) */}
             <div>
-              <h4 className="text-xs font-bold text-[#681a72] dark:text-[#c084fc] mb-3 pb-1 border-b border-purple-100 dark:border-purple-900/40 uppercase tracking-wider">
-                Wholesale Deals
+              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800">
+                Curated Edits
               </h4>
-              <ul className="space-y-2 text-xs text-gray-700 dark:text-gray-300">
+              <ul className="space-y-2.5 text-[13px]">
                 <li>
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&deal=true`}
                     onClick={onClose}
-                    className="hover:text-rose-700 flex items-center gap-1.5 py-0.5 text-rose-600 font-extrabold hover:translate-x-1 transition-all"
+                    className="flex items-center gap-2 py-0.5 text-neutral-900 dark:text-neutral-100 font-medium hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all group/deal"
                   >
-                    <Flame className="w-3.5 h-3.5 fill-rose-600 animate-pulse" />
-                    <span>Flat 70% Off Clearance</span>
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href={`/shop?category=${encodeURIComponent(currentCategory.name)}&filter=under199`}
-                    onClick={onClose}
-                    className="hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all flex items-center gap-1.5 py-0.5"
-                  >
-                    <Tag className="w-3 h-3 text-amber-500" />
-                    <span>Under ₹199 Store</span>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+                    <span>Runway & Special Edits</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&filter=under299`}
                     onClick={onClose}
-                    className="hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all flex items-center gap-1.5 py-0.5"
+                    className="text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5"
                   >
-                    <Tag className="w-3 h-3 text-emerald-500" />
-                    <span>Under ₹299 Store</span>
+                    <Tag className="w-3 h-3 text-neutral-400" />
+                    <span>Essential Wardrobe Edit</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&filter=under499`}
                     onClick={onClose}
-                    className="hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all flex items-center gap-1.5 py-0.5"
+                    className="text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5"
                   >
-                    <Tag className="w-3 h-3 text-blue-500" />
-                    <span>Under ₹499 Store</span>
+                    <Gem className="w-3 h-3 text-neutral-400" />
+                    <span>Signature Capsule Selection</span>
                   </Link>
                 </li>
                 <li>
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&sort=rating`}
                     onClick={onClose}
-                    className="hover:text-[#681a72] dark:hover:text-[#c084fc] hover:font-bold hover:translate-x-1 transition-all flex items-center gap-1.5 py-0.5 text-emerald-600 dark:text-emerald-400 font-semibold"
+                    className="text-neutral-700 dark:text-neutral-200 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5 font-medium"
                   >
-                    <Star className="w-3.5 h-3.5 fill-emerald-600" />
-                    <span>Top Rated 4.5★ & Above</span>
+                    <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
+                    <span>Connoisseur Picks (4.8★)</span>
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href={`/shop?category=${encodeURIComponent(currentCategory.name)}`}
+                    onClick={onClose}
+                    className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 py-0.5 text-xs"
+                  >
+                    <Award className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
+                    <span>Certified Mill Provenance</span>
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Right Featured Wholesale Showcase Card */}
+          {/* Right Haute Editorial Showcase Card */}
           <div className="col-span-4 pl-2">
-            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-purple-50/90 via-rose-50/40 to-white dark:from-purple-950/40 dark:to-[#151c2c] p-4 border border-purple-200/80 dark:border-purple-900/50 shadow-md">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[10px] font-bold bg-[#681a72] text-white px-2 py-0.5 rounded-sm uppercase tracking-wider">
-                  {menuData.hubBadge}
-                </span>
-                <span className="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-amber-500" /> 0% Commission
-                </span>
-              </div>
+            <div className="relative rounded-2xl overflow-hidden bg-neutral-50/90 dark:bg-[#121622] p-4 border border-neutral-200/80 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-[9.5px] font-semibold tracking-[0.2em] uppercase bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 px-2.5 py-0.5 rounded-full">
+                    {menuData.hubBadge}
+                  </span>
+                  <span className="text-[10px] text-amber-700 dark:text-amber-300 font-medium tracking-wide flex items-center gap-1">
+                    <Sparkles className="w-3 h-3 text-amber-500 fill-amber-500" />
+                    Maison Exclusive
+                  </span>
+                </div>
 
-              <h5 className="font-extrabold text-gray-900 dark:text-white text-sm mb-1">
-                Trending in {currentCategory.name}
-              </h5>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-3 line-clamp-1">
-                {menuData.tagline}
-              </p>
+                <h5 className="font-serif text-neutral-950 dark:text-white text-base tracking-tight mb-1">
+                  {menuData.curationTitle}
+                </h5>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-3.5 line-clamp-1 font-light">
+                  {menuData.tagline}
+                </p>
 
-              <div className="relative h-28 w-full rounded-xl overflow-hidden mb-3 shadow-xs border border-white/40">
-                <Image
-                  src={currentCategory.image}
-                  alt={currentCategory.name}
-                  fill
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
+                <div className="relative h-32 w-full rounded-xl overflow-hidden mb-3.5 shadow-xs border border-neutral-200/60 dark:border-neutral-700/60 bg-neutral-100 dark:bg-neutral-800">
+                  <Image
+                    src={currentCategory.image}
+                    alt={currentCategory.name}
+                    fill
+                    className="object-cover transition-transform duration-700 hover:scale-105"
+                    sizes="360px"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                </div>
               </div>
 
               <Link
                 href={`/shop?category=${encodeURIComponent(currentCategory.name)}`}
                 onClick={onClose}
-                className="w-full py-2.5 bg-gradient-to-r from-[#681a72] to-[#8b1874] hover:opacity-95 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition-transform active:scale-95 shadow-md"
+                className="w-full py-2.5 bg-neutral-950 hover:bg-[#681a72] dark:bg-white dark:hover:bg-amber-100 text-white dark:text-neutral-950 text-[11px] font-medium tracking-[0.16em] uppercase rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs active:scale-[0.98]"
               >
-                <span>Explore All {currentCategory.name}</span>
+                <span>Explore {currentCategory.name}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>

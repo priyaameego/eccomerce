@@ -79,11 +79,23 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-md border-b border-gray-200/80 dark:border-gray-800 transform-gpu [transform:translate3d(0,0,0)] [backface-visibility:hidden] will-change-transform">
-      {/* 1. TOP MAIN HEADER BAR (Velora Luxury Layout) */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2 sm:py-3.5 flex items-center justify-between gap-2.5 sm:gap-6">
+      {/* Top Luxury Announcement Bar (Inspired by Haute Perfumery & Luxury Boutiques) */}
+      <div className="bg-[#12151c] text-neutral-300 text-[10px] sm:text-[11px] font-medium py-1.5 px-4 text-center tracking-widest border-b border-white/5 flex items-center justify-center gap-3 select-none">
+        <span className="flex items-center gap-1.5 text-amber-200">
+          <Sparkles className="w-3 h-3 text-amber-300 fill-amber-300" />
+          <span>Complimentary Pan-India Express Delivery</span>
+        </span>
+        <span className="text-neutral-600 hidden md:inline">•</span>
+        <span className="hidden md:inline text-neutral-300">Direct from Master Weavers & Mills</span>
+        <span className="text-neutral-600 hidden sm:inline">•</span>
+        <span className="hidden sm:inline text-neutral-300">100% Cash on Delivery & Free Returns</span>
+      </div>
+
+      <header className="sticky top-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/80 transform-gpu [transform:translate3d(0,0,0)] [backface-visibility:hidden] will-change-transform shadow-2xs">
+      {/* 1. TOP MAIN HEADER BAR (Haute Luxury Layout) */}
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-3 sm:gap-6">
         {/* Left: Mobile Menu Trigger & Velora Luxury Brand Logo */}
-        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3.5 shrink-0">
           {/* Prominent High-Contrast Mobile Hamburger Button */}
           <button
             onClick={() => setMobileMenuOpen(true)}
@@ -94,41 +106,41 @@ export default function Navbar() {
             <Menu className="w-5 h-5 text-gray-900 dark:text-white stroke-[2.2]" />
           </button>
 
-          {/* Velora Luxury Monogram Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-gray-900 via-[#681a72] to-[#9333ea] text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          {/* Velora Haute Luxury Monogram Logo */}
+          <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-gray-950 via-[#4a1252] to-[#681a72] text-white flex items-center justify-center shadow-md border border-amber-300/40 group-hover:scale-105 transition-transform">
               <span className="font-serif font-black text-lg tracking-wider text-amber-200">V</span>
             </div>
             <div className="flex flex-col">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-gray-950 dark:text-white uppercase font-sans">
+              <span className="text-xl sm:text-2xl font-black tracking-[0.2em] text-gray-950 dark:text-white uppercase font-sans">
                 VELORA
               </span>
-              <span className="text-[8px] sm:text-[9px] tracking-widest uppercase font-semibold text-gray-500 dark:text-gray-400 -mt-1 hidden sm:block">
-                Luxury Fashion & Lifestyle
+              <span className="text-[7.5px] sm:text-[8px] tracking-[0.25em] uppercase font-bold text-amber-800 dark:text-amber-300 -mt-1 hidden sm:block">
+                HAUTE FASHION & LIFESTYLE
               </span>
             </div>
           </Link>
         </div>
 
-        {/* Center: Search Bar ("Search for items...") */}
+        {/* Center: Refined Luxury Pill Search Bar */}
         <div ref={searchContainerRef} className="flex-1 max-w-xl relative hidden md:block">
           <form
             onSubmit={handleSearchSubmit}
-            className="flex items-center w-full bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-xl px-4 py-2.5 shadow-xs focus-within:border-gray-900 dark:focus-within:border-[#c084fc] focus-within:ring-2 focus-within:ring-black/10 dark:focus-within:ring-purple-900/30 transition-all"
+            className="flex items-center w-full bg-gray-50/90 dark:bg-gray-800/80 border border-gray-200/90 dark:border-gray-700 rounded-full px-4 py-2 shadow-2xs focus-within:border-gray-900 dark:focus-within:border-amber-400 focus-within:ring-2 focus-within:ring-black/5 dark:focus-within:ring-amber-400/20 transition-all"
           >
             <Search className="w-4 h-4 text-gray-400 mr-2.5 shrink-0" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search for luxury sarees, streetwear, jewellery..."
-              className="w-full bg-transparent border-none text-xs sm:text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none"
+              placeholder="Search luxury collections, Banarasi silks, artisanal scents..."
+              className="w-full bg-transparent border-none text-xs sm:text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none font-normal"
             />
             {searchInput && (
               <button
                 type="button"
                 onClick={() => setSearchInput("")}
-                className="text-gray-400 hover:text-gray-600 p-0.5"
+                className="text-gray-400 hover:text-gray-600 p-0.5 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -137,11 +149,11 @@ export default function Navbar() {
         </div>
 
         {/* Right Navigation Links (Runway 3D, Admin, Seller Hub, Support, Become a Partner, LOGIN, Cart) */}
-        <div className="flex items-center gap-2 sm:gap-3.5 lg:gap-4 text-gray-700 dark:text-gray-200 text-xs font-semibold">
-          {/* Runway 3D Lookbook Link */}
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 text-gray-700 dark:text-gray-200 text-xs font-semibold">
+          {/* Runway 3D Lookbook Link (Bespoke Gold Pill) */}
           <Link
             href="/runway"
-            className="hidden sm:inline-flex items-center gap-1.5 text-gray-900 dark:text-white hover:text-[#681a72] dark:hover:text-[#c084fc] font-bold transition-all py-1 px-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-300/70 dark:border-amber-800/60 text-[11px] shadow-2xs hover:scale-102"
+            className="hidden sm:inline-flex items-center gap-1.5 text-amber-950 dark:text-amber-200 hover:text-amber-900 dark:hover:text-amber-100 font-bold transition-all py-1 px-3 rounded-full bg-gradient-to-r from-amber-50 to-amber-100/70 dark:from-amber-950/40 dark:to-amber-900/30 border border-amber-300/80 dark:border-amber-700/60 text-[11px] shadow-2xs hover:scale-102"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
             <span>Runway 3D</span>
@@ -150,7 +162,7 @@ export default function Navbar() {
           {/* Admin Link */}
           <Link
             href="/admin"
-            className="hidden sm:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1"
+            className="hidden sm:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1 tracking-wide"
           >
             Admin
           </Link>
@@ -158,15 +170,15 @@ export default function Navbar() {
           {/* Already a Seller Link */}
           <Link
             href="/seller"
-            className="hidden lg:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1"
+            className="hidden lg:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1 tracking-wide"
           >
-            Already a Seller?
+            Seller Hub
           </Link>
 
           {/* Support Link */}
           <Link
             href="/support"
-            className="hidden sm:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1"
+            className="hidden sm:inline-block hover:text-[#681a72] dark:hover:text-[#c084fc] transition-colors py-1 tracking-wide"
           >
             Support
           </Link>
@@ -174,7 +186,7 @@ export default function Navbar() {
           {/* Become a Partner Button */}
           <Link
             href="/seller"
-            className="hidden xl:inline-flex items-center px-4 py-1.5 rounded-full border border-gray-900 dark:border-gray-200 text-gray-900 dark:text-white hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-xs font-bold shadow-2xs"
+            className="hidden xl:inline-flex items-center px-4 py-1.5 rounded-full border border-gray-900 dark:border-gray-200 text-gray-900 dark:text-white hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-xs font-bold tracking-wider uppercase shadow-2xs"
           >
             Become a Partner
           </Link>
@@ -182,7 +194,7 @@ export default function Navbar() {
           {/* Dark / Light Toggle */}
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors"
+            className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-400 transition-colors cursor-pointer"
             title="Toggle theme"
             aria-label="Toggle theme"
           >
@@ -294,23 +306,23 @@ export default function Navbar() {
         </form>
       </div>
 
-      {/* Secondary Categories Mega Bar */}
-      <nav className="border-t border-gray-100/80 dark:border-gray-800 hidden lg:block bg-white/80 dark:bg-[#0b0f19]/80 backdrop-blur-md transition-colors">
+      {/* Secondary Categories Haute Mega Bar */}
+      <nav className="border-t border-gray-200/60 dark:border-gray-800/80 hidden lg:block bg-white/90 dark:bg-[#0b0f19]/90 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-6 relative">
-          <ul className="flex items-center justify-between text-xs py-1">
+          <ul className="flex items-center justify-between text-[11px] py-0.5">
             {CATEGORIES.map((cat) => (
               <li
                 key={cat.id}
                 onMouseEnter={() => setHoveredCategory(cat.name)}
-                className={`py-2 px-3 border-b-2 transition-all cursor-pointer group ${
+                className={`py-2 px-2.5 border-b-2 transition-all cursor-pointer group ${
                   hoveredCategory === cat.name
-                    ? "border-gray-950 text-gray-950 dark:border-[#c084fc] dark:text-[#c084fc] font-bold"
-                    : "border-transparent hover:border-gray-300"
+                    ? "border-amber-600 text-gray-950 dark:border-amber-400 dark:text-amber-300 font-bold"
+                    : "border-transparent text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:border-gray-300"
                 }`}
               >
                 <Link
                   href={`/shop?category=${encodeURIComponent(cat.name)}`}
-                  className="font-semibold text-gray-800 dark:text-gray-100 group-hover:text-black dark:group-hover:text-white whitespace-nowrap block transition-colors"
+                  className="font-medium tracking-[0.14em] uppercase whitespace-nowrap block transition-colors"
                 >
                   {cat.name}
                 </Link>
