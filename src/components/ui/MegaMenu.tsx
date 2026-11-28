@@ -253,7 +253,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
     <div
       onMouseEnter={() => {}}
       onMouseLeave={onClose}
-      className="absolute top-full left-0 right-0 bg-white/98 dark:bg-[#0c0f17]/98 backdrop-blur-2xl border-t border-b border-neutral-200/80 dark:border-neutral-800 shadow-[0_28px_60px_-15px_rgba(0,0,0,0.12)] z-50 animate-in fade-in slide-in-from-top-1 duration-200"
+      className="absolute top-full left-0 right-0 bg-white dark:bg-[#0c0f17] border-t border-b border-gray-200 dark:border-gray-800 shadow-[0_30px_70px_rgba(0,0,0,0.22)] z-50 animate-in fade-in slide-in-from-top-1 duration-200"
     >
       {/* Subtle Luxury Gold/Plum Top Hairline Accent */}
       <div className="h-[1.5px] bg-gradient-to-r from-transparent via-[#681a72]/30 dark:via-amber-400/30 to-transparent" />
@@ -264,7 +264,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
           <div className="col-span-8 grid grid-cols-3 gap-8 border-r border-neutral-100 dark:border-neutral-800/80 pr-8">
             {/* Column 1: Primary Silhouettes / Collections */}
             <div>
-              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800 flex items-center justify-between">
+              <h4 className="text-xs font-black tracking-[0.18em] uppercase text-gray-950 dark:text-white mb-3.5 pb-2 border-b-2 border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <span>{menuData.col1Title}</span>
               </h4>
               <ul className="space-y-2">
@@ -273,9 +273,9 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                     <Link
                       href={`/shop?category=${encodeURIComponent(currentCategory.name)}&subcategory=${encodeURIComponent(item.subcategory)}`}
                       onClick={onClose}
-                      className="text-[13px] text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group/link"
+                      className="text-[13.5px] font-bold text-gray-800 dark:text-gray-100 hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all inline-flex items-center gap-2 py-1 group/link"
                     >
-                      <ChevronRight className="w-3 h-3 text-neutral-300 dark:text-neutral-600 group-hover/link:text-[#681a72] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
+                      <ChevronRight className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 group-hover/link:text-[#681a72] stroke-[2.5] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
                       <span>{item.label}</span>
                     </Link>
                   </li>
@@ -285,7 +285,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
 
             {/* Column 2: Fabrics, Weaves & Signatures */}
             <div>
-              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800 flex items-center justify-between">
+              <h4 className="text-xs font-black tracking-[0.18em] uppercase text-gray-950 dark:text-white mb-3.5 pb-2 border-b-2 border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <span>{menuData.col2Title}</span>
               </h4>
               <ul className="space-y-2">
@@ -294,9 +294,9 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                     <Link
                       href={`/shop?category=${encodeURIComponent(currentCategory.name)}&subcategory=${encodeURIComponent(item.subcategory)}`}
                       onClick={onClose}
-                      className="text-[13px] text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all inline-flex items-center gap-1.5 py-0.5 group/link"
+                      className="text-[13.5px] font-bold text-gray-800 dark:text-gray-100 hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all inline-flex items-center gap-2 py-1 group/link"
                     >
-                      <ChevronRight className="w-3 h-3 text-neutral-300 dark:text-neutral-600 group-hover/link:text-[#681a72] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
+                      <ChevronRight className="w-3.5 h-3.5 text-gray-400 dark:text-gray-500 group-hover/link:text-[#681a72] stroke-[2.5] dark:group-hover/link:text-[#d8b4fe] transition-colors" />
                       <span>{item.label}</span>
                     </Link>
                   </li>
@@ -306,7 +306,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
 
             {/* Column 3: Curated Edits & Signatures (Luxury terminology preserving exact filter routes) */}
             <div>
-              <h4 className="text-[11px] font-semibold tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 mb-3.5 pb-2 border-b border-neutral-200/60 dark:border-neutral-800">
+              <h4 className="text-xs font-black tracking-[0.18em] uppercase text-gray-950 dark:text-white mb-3.5 pb-2 border-b-2 border-gray-200 dark:border-gray-700">
                 Curated Edits
               </h4>
               <ul className="space-y-2.5 text-[13px]">
@@ -314,7 +314,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&deal=true`}
                     onClick={onClose}
-                    className="flex items-center gap-2 py-0.5 text-neutral-900 dark:text-neutral-100 font-medium hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all group/deal"
+                    className="flex items-center gap-2.5 py-1 text-gray-950 dark:text-white font-extrabold hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all group/deal"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     <span>Runway & Special Edits</span>
@@ -324,7 +324,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&filter=under299`}
                     onClick={onClose}
-                    className="text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5"
+                    className="text-gray-800 dark:text-gray-200 font-bold hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all flex items-center gap-2.5 py-1"
                   >
                     <Tag className="w-3 h-3 text-neutral-400" />
                     <span>Essential Wardrobe Edit</span>
@@ -334,7 +334,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&filter=under499`}
                     onClick={onClose}
-                    className="text-neutral-600 dark:text-neutral-300 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5"
+                    className="text-gray-800 dark:text-gray-200 font-bold hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all flex items-center gap-2.5 py-1"
                   >
                     <Gem className="w-3 h-3 text-neutral-400" />
                     <span>Signature Capsule Selection</span>
@@ -344,7 +344,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}&sort=rating`}
                     onClick={onClose}
-                    className="text-neutral-700 dark:text-neutral-200 hover:text-[#681a72] dark:hover:text-[#d8b4fe] hover:translate-x-1 transition-all flex items-center gap-2 py-0.5 font-medium"
+                    className="text-gray-900 dark:text-white font-extrabold hover:text-[#681a72] dark:hover:text-[#c084fc] hover:translate-x-1.5 transition-all flex items-center gap-2.5 py-1"
                   >
                     <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500 shrink-0" />
                     <span>Connoisseur Picks (4.8★)</span>
@@ -354,7 +354,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   <Link
                     href={`/shop?category=${encodeURIComponent(currentCategory.name)}`}
                     onClick={onClose}
-                    className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:translate-x-1 transition-all flex items-center gap-2 py-0.5 text-xs"
+                    className="text-gray-700 dark:text-gray-300 font-bold hover:text-black dark:hover:text-white hover:translate-x-1.5 transition-all flex items-center gap-2.5 py-1 text-xs"
                   >
                     <Award className="w-3.5 h-3.5 text-neutral-400 shrink-0" />
                     <span>Certified Mill Provenance</span>
@@ -369,7 +369,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
             <div className="relative rounded-2xl overflow-hidden bg-neutral-50/90 dark:bg-[#121622] p-4 border border-neutral-200/80 dark:border-neutral-800 shadow-sm flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[9.5px] font-semibold tracking-[0.2em] uppercase bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 px-2.5 py-0.5 rounded-full">
+                  <span className="text-[10px] font-black tracking-[0.2em] uppercase bg-gray-950 text-white dark:bg-white dark:text-neutral-900 px-2.5 py-0.5 rounded-full">
                     {menuData.hubBadge}
                   </span>
                   <span className="text-[10px] text-amber-700 dark:text-amber-300 font-medium tracking-wide flex items-center gap-1">
@@ -378,10 +378,10 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
                   </span>
                 </div>
 
-                <h5 className="font-serif text-neutral-950 dark:text-white text-base tracking-tight mb-1">
+                <h5 className="font-serif font-black text-gray-950 dark:text-white text-lg tracking-tight mb-1">
                   {menuData.curationTitle}
                 </h5>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-3.5 line-clamp-1 font-light">
+                <p className="text-xs text-gray-600 dark:text-gray-300 mb-3.5 line-clamp-1 font-medium">
                   {menuData.tagline}
                 </p>
 
@@ -400,7 +400,7 @@ export default function MegaMenu({ isOpen, activeCategory, onClose }: MegaMenuPr
               <Link
                 href={`/shop?category=${encodeURIComponent(currentCategory.name)}`}
                 onClick={onClose}
-                className="w-full py-2.5 bg-neutral-950 hover:bg-[#681a72] dark:bg-white dark:hover:bg-amber-100 text-white dark:text-neutral-950 text-[11px] font-medium tracking-[0.16em] uppercase rounded-xl flex items-center justify-center gap-2 transition-colors shadow-xs active:scale-[0.98]"
+                className="w-full py-2.5 bg-neutral-950 hover:bg-[#681a72] dark:bg-white dark:hover:bg-amber-100 text-white dark:text-neutral-950 text-xs font-black tracking-[0.18em] uppercase rounded-xl py-3 flex items-center justify-center gap-2 transition-colors shadow-xs active:scale-[0.98]"
               >
                 <span>Explore {currentCategory.name}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

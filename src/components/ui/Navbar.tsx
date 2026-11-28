@@ -80,15 +80,15 @@ export default function Navbar() {
   return (
     <>
       {/* Top Luxury Announcement Bar (Inspired by Haute Perfumery & Luxury Boutiques) */}
-      <div className="bg-[#12151c] text-neutral-300 text-[10px] sm:text-[11px] font-medium py-1.5 px-4 text-center tracking-widest border-b border-white/5 flex items-center justify-center gap-3 select-none">
-        <span className="flex items-center gap-1.5 text-amber-200">
+      <div className="bg-[#12151c] text-white text-[11px] sm:text-[11.5px] font-bold py-2 px-4 text-center tracking-widest border-b border-white/10 flex items-center justify-center gap-3 select-none">
+        <span className="flex items-center gap-1.5 text-amber-300 font-bold">
           <Sparkles className="w-3 h-3 text-amber-300 fill-amber-300" />
           <span>Complimentary Pan-India Express Delivery</span>
         </span>
         <span className="text-neutral-600 hidden md:inline">•</span>
-        <span className="hidden md:inline text-neutral-300">Direct from Master Weavers & Mills</span>
+        <span className="hidden md:inline text-white font-bold">Direct from Master Weavers & Mills</span>
         <span className="text-neutral-600 hidden sm:inline">•</span>
-        <span className="hidden sm:inline text-neutral-300">100% Cash on Delivery & Free Returns</span>
+        <span className="hidden sm:inline text-white font-bold">100% Cash on Delivery & Free Returns</span>
       </div>
 
       <header className="sticky top-0 left-0 right-0 z-40 bg-white/95 dark:bg-[#0b0f19]/95 backdrop-blur-xl border-b border-gray-200/70 dark:border-gray-800/80 transform-gpu [transform:translate3d(0,0,0)] [backface-visibility:hidden] will-change-transform shadow-2xs">
@@ -134,7 +134,7 @@ export default function Navbar() {
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Search luxury collections, Banarasi silks, artisanal scents..."
-              className="w-full bg-transparent border-none text-xs sm:text-sm text-gray-800 dark:text-gray-100 placeholder-gray-400 focus:outline-none font-normal"
+              className="w-full bg-transparent border-none text-xs sm:text-sm text-gray-900 dark:text-gray-100 placeholder-gray-400 focus:outline-none font-semibold"
             />
             {searchInput && (
               <button
@@ -149,7 +149,7 @@ export default function Navbar() {
         </div>
 
         {/* Right Navigation Links (Runway 3D, Admin, Seller Hub, Support, Become a Partner, LOGIN, Cart) */}
-        <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 text-gray-700 dark:text-gray-200 text-xs font-semibold">
+        <div className="flex items-center gap-2 sm:gap-3 lg:gap-4 text-gray-900 dark:text-gray-100 text-xs font-bold">
           {/* Runway 3D Lookbook Link (Bespoke Gold Pill) */}
           <Link
             href="/runway"
@@ -309,20 +309,20 @@ export default function Navbar() {
       {/* Secondary Categories Haute Mega Bar */}
       <nav className="border-t border-gray-200/60 dark:border-gray-800/80 hidden lg:block bg-white/90 dark:bg-[#0b0f19]/90 backdrop-blur-md transition-colors">
         <div className="max-w-7xl mx-auto px-6 relative">
-          <ul className="flex items-center justify-between text-[11px] py-0.5">
+          <ul className="flex items-center justify-between text-xs sm:text-[12.5px] font-bold py-1">
             {CATEGORIES.map((cat) => (
               <li
                 key={cat.id}
                 onMouseEnter={() => setHoveredCategory(cat.name)}
                 className={`py-2 px-2.5 border-b-2 transition-all cursor-pointer group ${
                   hoveredCategory === cat.name
-                    ? "border-amber-600 text-gray-950 dark:border-amber-400 dark:text-amber-300 font-bold"
-                    : "border-transparent text-gray-700 dark:text-gray-300 hover:text-black dark:hover:text-white hover:border-gray-300"
+                    ? "border-amber-600 text-black dark:border-amber-400 dark:text-white font-black scale-105"
+                    : "border-transparent text-gray-800 dark:text-gray-200 hover:text-black dark:hover:text-white hover:border-gray-400 font-bold"
                 }`}
               >
                 <Link
                   href={`/shop?category=${encodeURIComponent(cat.name)}`}
-                  className="font-medium tracking-[0.14em] uppercase whitespace-nowrap block transition-colors"
+                  className="font-bold tracking-[0.12em] uppercase whitespace-nowrap block transition-colors text-gray-900 dark:text-gray-100 hover:text-black dark:hover:text-white"
                 >
                   {cat.name}
                 </Link>

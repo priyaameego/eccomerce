@@ -15,6 +15,7 @@ import {
   Filter,
   Check,
   Tag,
+  ChevronDown,
 } from "lucide-react";
 import { PRODUCTS, CATEGORIES, Product } from "@/data/products";
 import ProductCard from "@/components/ui/ProductCard";
@@ -167,6 +168,8 @@ function ShopContent() {
   const [inStockOnly, setInStockOnly] = useState<boolean>(false);
   const [sortBy, setSortBy] = useState<"featured" | "price-asc" | "price-desc" | "rating">("featured");
   const [mobileFilterOpen, setMobileFilterOpen] = useState<boolean>(false);
+  const [categorySearchQuery, setCategorySearchQuery] = useState<string>("");
+  const [categoryOpen, setCategoryOpen] = useState<boolean>(true);
 
   // Sync state whenever URL query params change (e.g. clicking MegaMenu items)
   useEffect(() => {
@@ -377,190 +380,217 @@ function ShopContent() {
           </button>
         </div>
 
-        {/* Filter Sidebar (Haute Boutique Editorial Panel) */}
+        {/* Filter Sidebar (Exact Meesho Desktop Layout & Typography) */}
         <aside
-          className={`lg:col-span-3 bg-white dark:bg-[#11141c] border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-5 shadow-xs space-y-6 sticky top-24 ${
+          className={`lg:col-span-3 space-y-3 sticky top-24 ${
             mobileFilterOpen ? "block" : "hidden lg:block"
           }`}
         >
-          <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-neutral-800">
-            <span className="font-semibold text-xs tracking-[0.2em] uppercase text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-              <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
-              Filter By
-            </span>
-            <button
-              onClick={resetFilters}
-              className="text-[11px] font-medium text-neutral-400 hover:text-neutral-900 dark:hover:text-white transition-colors uppercase tracking-wider cursor-pointer"
+          {/* Meesho Sort by Dropdown Box on top of sidebar */}
+          <div className="bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-gray-800 rounded-lg p-2.5 shadow-2xs flex items-center justify-between">
+            <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Sort by :</span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              className="bg-transparent text-xs font-semibold text-gray-800 dark:text-gray-200 outline-none cursor-pointer pr-1"
             >
-              Reset
-            </button>
+              <option value="featured">Relevance</option>
+              <option value="price-asc">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+              <option value="rating">Rating</option>
+            </select>
           </div>
 
-          {/* Category List */}
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
-              Category
-            </p>
-            <div className="space-y-1 max-h-56 overflow-y-auto pr-1 scrollbar-none">
+          {/* Main Filters Box */}
+          <div className="bg-white dark:bg-[#151c2c] border border-gray-200 dark:border-gray-800 rounded-lg p-4 shadow-2xs space-y-4">
+            {/* FILTERS Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-gray-100 dark:border-gray-800">
+              <div>
+                <h3 className="font-bold text-sm text-gray-900 dark:text-white uppercase tracking-wider">
+                  FILTERS
+                </h3>
+                <p className="text-[11px] text-gray-400 mt-0.5">
+                  1000+ Products
+                </p>
+              </div>
+              <button
+                onClick={resetFilters}
+                className="text-xs text-[#681a72] dark:text-[#c084fc] hover:underline font-semibold cursor-pointer"
+              >
+                Reset All
+              </button>
+            </div>
+
+            {/* Category Accordion */}
+            <div>
               <button
                 type="button"
-                onClick={() => {
-                  setSelectedCategory("all");
-                  setSelectedSubcategory("");
-                }}
-                className={`w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-                  selectedCategory === "all"
-                    ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
-                    : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
-                }`}
+                onClick={() => setCategoryOpen(!categoryOpen)}
+                className="w-full flex items-center justify-between text-sm font-semibold text-gray-800 dark:text-gray-200 mb-2.5 cursor-pointer"
               >
-                <span>All Categories</span>
-                {selectedCategory === "all" && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
+                <span>Category</span>
+                <ChevronDown className={`w-4 h-4 text-gray-500 transition-transform ${categoryOpen ? "rotate-180" : ""}`} />
               </button>
-              {CATEGORIES.map((c) => {
-                const isSelected = selectedCategory === c.name;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedCategory(c.name);
-                      setSelectedSubcategory("");
-                    }}
-                    className={`w-full flex items-center justify-between py-1.5 px-2 rounded-lg text-xs transition-colors cursor-pointer text-left ${
-                      isSelected
-                        ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
-                        : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
-                    }`}
-                  >
-                    <span className="truncate">{c.name}</span>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
-          {/* Subcategory List in Sidebar */}
-          {currentCategoryData && currentCategoryData.subcategories.length > 0 && (
-            <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
-                Silhouettes ({currentCategoryData.name})
-              </p>
-              <div className="space-y-1 max-h-48 overflow-y-auto pr-1 scrollbar-none">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSubcategory("")}
-                  className={`flex items-center justify-between w-full text-left text-xs px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                    !selectedSubcategory
-                      ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
-                      : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
-                  }`}
-                >
-                  <span>All {currentCategoryData.name}</span>
-                  {!selectedSubcategory && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
-                </button>
-                {currentCategoryData.subcategories
-                  .filter((sub) => sub !== `All ${currentCategoryData.name}`)
-                  .map((sub) => {
-                    const isSelected = selectedSubcategory.toLowerCase() === sub.toLowerCase();
-                    return (
-                      <button
-                        key={sub}
-                        type="button"
-                        onClick={() => setSelectedSubcategory(isSelected ? "" : sub)}
-                        className={`flex items-center justify-between w-full text-left text-xs px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer ${
-                          isSelected
-                            ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
-                            : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
-                        }`}
-                      >
-                        <span className="truncate">{sub}</span>
-                        {isSelected && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
-                      </button>
-                    );
-                  })}
+              {categoryOpen && (
+                <div className="space-y-2">
+                  {/* Category Search Box (Exact Meesho [🔍 Search] input) */}
+                  <div className="relative mb-2">
+                    <Search className="w-3.5 h-3.5 text-gray-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={categorySearchQuery}
+                      onChange={(e) => setCategorySearchQuery(e.target.value)}
+                      placeholder="Search"
+                      className="w-full pl-8 pr-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/80 border border-gray-200 dark:border-gray-700 rounded-md outline-none text-gray-800 dark:text-gray-200 placeholder-gray-400"
+                    />
+                  </div>
+
+                  {/* Category Checkbox List (Exact Meesho styling) */}
+                  <div className="space-y-2 max-h-52 overflow-y-auto pr-1 scrollbar-none">
+                    <label className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-black">
+                      <input
+                        type="checkbox"
+                        checked={selectedCategory === "all"}
+                        onChange={() => {
+                          setSelectedCategory("all");
+                          setSelectedSubcategory("");
+                        }}
+                        className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 accent-[#681a72] cursor-pointer"
+                      />
+                      <span>All Categories</span>
+                    </label>
+                    {CATEGORIES.filter((c) =>
+                      c.name.toLowerCase().includes(categorySearchQuery.toLowerCase())
+                    ).map((cat) => {
+                      const isSelected = selectedCategory === cat.name;
+                      return (
+                        <label
+                          key={cat.id}
+                          className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-black"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => {
+                              setSelectedCategory(isSelected ? "all" : cat.name);
+                              setSelectedSubcategory("");
+                            }}
+                            className="w-4 h-4 rounded border-gray-300 dark:border-gray-600 accent-[#681a72] cursor-pointer"
+                          />
+                          <span className="truncate">{cat.name}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Subcategory List (if category active) */}
+            {currentCategoryData && currentCategoryData.subcategories.length > 0 && (
+              <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+                <p className="text-xs font-bold text-gray-700 dark:text-gray-300 mb-2">
+                  Subcategories ({currentCategoryData.name})
+                </p>
+                <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1 scrollbar-none">
+                  <label className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-black">
+                    <input
+                      type="checkbox"
+                      checked={!selectedSubcategory}
+                      onChange={() => setSelectedSubcategory("")}
+                      className="w-4 h-4 rounded border-gray-300 accent-[#681a72] cursor-pointer"
+                    />
+                    <span>All {currentCategoryData.name}</span>
+                  </label>
+                  {currentCategoryData.subcategories
+                    .filter((sub) => sub !== `All ${currentCategoryData.name}`)
+                    .map((sub) => {
+                      const isSelected = selectedSubcategory.toLowerCase() === sub.toLowerCase();
+                      return (
+                        <label
+                          key={sub}
+                          className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer hover:text-black"
+                        >
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => setSelectedSubcategory(isSelected ? "" : sub)}
+                            className="w-4 h-4 rounded border-gray-300 accent-[#681a72] cursor-pointer"
+                          />
+                          <span className="truncate">{sub}</span>
+                        </label>
+                      );
+                    })}
+                </div>
+              </div>
+            )}
+
+            {/* Price Filter Slider */}
+            <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+              <div className="flex items-center justify-between mb-1.5">
+                <p className="text-xs font-bold text-gray-700 dark:text-gray-300">
+                  Price Under
+                </p>
+                <span className="text-xs font-bold text-[#038d63] dark:text-emerald-400">
+                  ₹{priceRange}
+                </span>
+              </div>
+              <input
+                type="range"
+                min="100"
+                max="1000"
+                step="50"
+                value={priceRange}
+                onChange={(e) => setPriceRange(Number(e.target.value))}
+                className="w-full accent-[#681a72] cursor-pointer h-1.5 bg-gray-200 rounded appearance-none"
+              />
+              <div className="flex justify-between text-[10px] text-gray-400 mt-1">
+                <span>₹100</span>
+                <span>₹500</span>
+                <span>₹1000</span>
               </div>
             </div>
-          )}
 
-          {/* Price Range Slider & Presets */}
-          <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500">
-                Price Limit
+            {/* Rating Filter */}
+            <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+              <p className="text-xs font-bold text-gray-700 dark:text-gray-300 mb-2">
+                Rating
               </p>
-              <span className="text-xs font-semibold text-neutral-950 dark:text-white">
-                Under ₹{priceRange}
-              </span>
-            </div>
-            <input
-              type="range"
-              min="100"
-              max="1000"
-              step="50"
-              value={priceRange}
-              onChange={(e) => setPriceRange(Number(e.target.value))}
-              className="w-full accent-neutral-900 dark:accent-white cursor-pointer h-1.5 bg-neutral-200 dark:bg-neutral-700 rounded-lg appearance-none"
-            />
-            <div className="flex items-center gap-1.5 mt-3">
-              {[299, 499, 799, 1000].map((tier) => (
-                <button
-                  key={tier}
-                  type="button"
-                  onClick={() => setPriceRange(tier)}
-                  className={`flex-1 py-1 rounded-md text-[10.5px] font-medium border transition-colors cursor-pointer text-center ${
-                    priceRange === tier
-                      ? "bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white font-semibold"
-                      : "border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400"
-                  }`}
-                >
-                  ₹{tier}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Rating Filter */}
-          <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400 dark:text-neutral-500 mb-2.5">
-              Rating
-            </p>
-            <div className="space-y-1">
-              {[4, 3.5, 3].map((r) => {
-                const isSelected = selectedRating === r;
-                return (
-                  <button
+              <div className="space-y-1.5">
+                {[4, 3.5, 3].map((r) => (
+                  <label
                     key={r}
-                    onClick={() => setSelectedRating(isSelected ? 0 : r)}
-                    className={`flex items-center justify-between text-xs w-full py-1.5 px-2 rounded-lg transition-colors cursor-pointer ${
-                      isSelected
-                        ? "bg-neutral-100 dark:bg-neutral-800 text-neutral-950 dark:text-white font-medium"
-                        : "text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800/40"
-                    }`}
+                    className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer"
                   >
-                    <div className="flex items-center gap-1.5">
-                      <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                      <span>{r} Stars & Above</span>
-                    </div>
-                    {isSelected && <Check className="w-3.5 h-3.5 text-neutral-900 dark:text-white" />}
-                  </button>
-                );
-              })}
+                    <input
+                      type="checkbox"
+                      checked={selectedRating === r}
+                      onChange={() => setSelectedRating(selectedRating === r ? 0 : r)}
+                      className="w-4 h-4 rounded border-gray-300 accent-[#681a72] cursor-pointer"
+                    />
+                    <span className="inline-flex items-center gap-1 bg-[#23bb75] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                      <span>{r}</span>
+                      <Star className="w-2 h-2 fill-white text-white" />
+                    </span>
+                    <span>& above</span>
+                  </label>
+                ))}
+              </div>
             </div>
-          </div>
 
-          {/* In Stock Toggle */}
-          <div className="pt-4 border-t border-neutral-100 dark:border-neutral-800">
-            <label className="flex items-center justify-between text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer">
-              <span className="font-medium">In Stock Only</span>
-              <input
-                type="checkbox"
-                checked={inStockOnly}
-                onChange={(e) => setInStockOnly(e.target.checked)}
-                className="w-4 h-4 accent-neutral-900 dark:accent-white rounded cursor-pointer"
-              />
-            </label>
+            {/* In Stock Toggle */}
+            <div className="pt-3 border-t border-gray-100 dark:border-gray-800">
+              <label className="flex items-center gap-2.5 text-xs text-gray-700 dark:text-gray-300 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={inStockOnly}
+                  onChange={(e) => setInStockOnly(e.target.checked)}
+                  className="w-4 h-4 rounded border-gray-300 accent-[#681a72] cursor-pointer"
+                />
+                <span className="font-medium">In Stock Only</span>
+              </label>
+            </div>
           </div>
         </aside>
 
